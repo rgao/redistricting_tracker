@@ -21,7 +21,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     // Update UI toggle button and indicator labels dynamically on load
     const btn2026 = document.getElementById('scenario-btn-2026');
-    if (btn2026) btn2026.textContent = `2026 Midterm (${formattedEnvString} Environment)`;
+    if (btn2026) btn2026.textContent = `${formattedEnvString} Environment (2026 Midterm Polls)`;
 
     const initialIndicatorText = `Active Environment: 2026 Midterm (${formattedEnvString})`;
     const lbl1 = document.getElementById("chart1-env-label");
