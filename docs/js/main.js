@@ -5,16 +5,18 @@ document.addEventListener("DOMContentLoaded", function () {
         const navContainer = document.querySelector(".map-page-navigation");
         if (!navContainer) return;
 
-        const currentPath = window.location.pathname.split("/").pop();
-        let activePage = "index.html";
-        if (currentPath === "shift.html") activePage = "shift.html";
-        else if (currentPath === "analysis.html") activePage = "analysis.html";
+        const currentFile = window.location.pathname.split("/").pop() || "index.html";
+        navContainer.setAttribute("data-current-page", currentFile);
 
-        navContainer.setAttribute("data-current-page", activePage);
-        const targetLink = navContainer.querySelector(`a[href="${activePage}"]`);
-        if (targetLink) {
-            navContainer.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
-            targetLink.classList.add("active");
+        const links = navContainer.querySelectorAll(".nav-btn");
+        links.forEach(btn => btn.classList.remove("active"));
+
+        for (const link of links) {
+            const hrefFile = link.getAttribute("href").split("/").pop();
+            if (hrefFile === currentFile) {
+                link.classList.add("active");
+                break;
+            }
         }
     })();
 
